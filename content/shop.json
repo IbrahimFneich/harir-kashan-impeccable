@@ -1,0 +1,32 @@
+{
+ "read_on": "2026-12-24",
+ "name": {
+  "as_written": "حرير كاشان | Harir Kashan",
+  "ar": "حرير كاشان",
+  "en": "Harir Kashan"
+ },
+ "username": "harirkashan.lb",
+ "category": "Carpet & Flooring Store",
+ "bio": "“لكل سجادة حكاية”\n📲 +961 81 876 007\nDelivery worldwide | مبيع جملة و مفرق",
+ "tagline": "لكل سجادة حكاية",
+ "phone": "+961 81 876 007",
+ "whatsapp": {
+  "number": "+961 81 876 007",
+  "link": "https://wa.me/96181876007"
+ },
+ "address": {
+  "current": {
+   "as_written": "بئر حسن خلف وزارة الزراعة",
+   "en": "Bir Hassan, behind the Ministry of Agriculture"
+  }
+ },
+ "hours": null,
+ "delivery": {
+  "bio": "Delivery worldwide",
+  "captions": [
+   "خدمة التوصيل متوفرة إلى جميع المناطق اللبنانية (2022)",
+   "We deliver all over Lebanon (2025)"
+  ]
+ },
+ "sells": "مبيع جملة و مفرق (wholesale and retail), as the bio writes it"
+}

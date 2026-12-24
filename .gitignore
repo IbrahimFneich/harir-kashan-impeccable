@@ -1,0 +1,18 @@
+# What is published is the site and its own tools. Everything else stays on the working machine.
+.DS_Store
+__pycache__/
+
+# the shop's original photos and videos (2.9 GB), and what the site must never show
+photos/*
+!photos/web/
+video/
+
+# raw Instagram data and working notes; the site reads only these two files
+content/*
+!content/carpets.json
+!content/shop.json
+
+# collection scripts, design working files, product notes
+tools/collect/
+.impeccable/
+PRODUCT.md

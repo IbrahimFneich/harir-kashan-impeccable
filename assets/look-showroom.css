@@ -1,0 +1,60 @@
+/* Look 2, The showroom: the shop's own shelves, stone floor and white price stickers. */
+:root {
+  --font-display: "Readex Pro", sans-serif; --font-text: "Readex Pro", sans-serif;
+  --ground: #d8cfbf; --ink: #1d1a16; --wall: #f2eee7; --oak: #b68b5b; --oak-deep: #8d6a45;
+  --plate-bg: transparent; --plate-ink: #111; --btn-bg: #157a3e; --btn-ink: #fff; --btn-radius: 26px;
+  --accent: #157a3e; --focus: #0b5bd3; --select: #1d1a16; --on-select: #fff; --slab: 130px;
+}
+body, .stage {
+  background-color: var(--ground);
+  background-image: linear-gradient(90deg, transparent 0 calc(var(--slab) - 1px), rgba(120, 105, 85, .3) calc(var(--slab) - 1px) var(--slab)),
+    linear-gradient(0deg, transparent 0 calc(var(--slab) - 1px), rgba(120, 105, 85, .3) calc(var(--slab) - 1px) var(--slab)),
+    radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, .5), transparent 62%);
+  background-size: var(--slab) var(--slab), var(--slab) var(--slab), 100% 100%;
+}
+.pile .stage { background-color: color-mix(in srgb, var(--ks, #d8cfbf) 35%, #d8cfbf); }   /* the floor takes the carpet's strongest colour */
+
+/* the wall and the shelves */
+.head { background: var(--wall); box-shadow: 0 6px 12px rgba(0, 0, 0, .16); padding-bottom: 0; }
+.brand-la { order: -1; }
+.brand-ar { font: 600 1.15rem/1.2 var(--font-text); }
+.brand-la { font: 700 1.25rem/1.2 var(--font-text); letter-spacing: 0; text-transform: none; }
+.nav a { background: #fff; border-radius: 18px; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); font-weight: 600; }
+.nav a:hover { background: #111; color: #fff; }
+.shelves { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, 22px); grid-auto-columns: 1fr; gap: 3px 18px; margin: 10px 0 0; padding: 10px 12px 8px;
+  background: linear-gradient(90deg, transparent calc(33.33% - 5px), var(--oak) calc(33.33% - 5px) calc(33.33% + 5px), transparent calc(33.33% + 5px) calc(66.66% - 5px), var(--oak) calc(66.66% - 5px) calc(66.66% + 5px), transparent calc(66.66% + 5px)), var(--oak-deep);
+  border: 8px solid var(--oak); border-bottom-width: 10px; box-shadow: inset 0 10px 16px rgba(0, 0, 0, .38); }
+.shelves i { display: block; background-size: cover; background-position: center; border-radius: 3px; box-shadow: 0 2px 2px rgba(0, 0, 0, .42); }
+
+/* stickers */
+.plate, .unroll .plate, .card .plate, html.fx .card .plate { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; padding: 0; background: none; }
+.plate > :not(.ask-btn):not([hidden]):not(:empty) { background: #fff; color: #111; border-radius: 13px; box-shadow: 0 3px 8px rgba(0, 0, 0, .22); padding: 8px 12px; }
+.p-title { font: 700 1.05rem/1.15 var(--font-text); rotate: -2deg; }
+.p-price { rotate: 3deg; }
+.p-price b { font-family: var(--font-text); font-weight: 700; letter-spacing: -.02em; }
+.p-size { font-weight: 600; font-size: .86rem; rotate: -1deg; }
+.plate .ask-btn { box-shadow: 0 4px 10px rgba(0, 0, 0, .22); font-weight: 600; }
+html.fx .card .plate .ask-btn { flex: 1 1 100%; }
+.unroll .plate { flex-direction: column; }
+
+.lay-box { rotate: 1.2deg; transform-origin: 100% 0; margin-left: 6px; }   /* laid by hand, leaning away from the stickers */
+.sheet, .rug .face { filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .32)); }
+.foot { border: 1.5px dashed rgba(70, 58, 44, .55); }
+.foot span { color: #4a4035; }
+.step { background: #fff; border-radius: 22px; box-shadow: 0 2px 6px rgba(0, 0, 0, .22); }
+.pile-h, .band-head h2, .find-text h2 { font-weight: 700; letter-spacing: -.01em; }
+html.fx .pile-h { background: #fff; color: #111; border-radius: 13px; box-shadow: 0 3px 8px rgba(0, 0, 0, .22); padding: 8px 12px; }
+.count { background: #fff; border-radius: 14px; padding: 9px 10px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+.band { border-top: 10px solid var(--oak); }
+.piece .img, .loop, .goods img, .find-photo, .more img { border-radius: 6px; box-shadow: 0 4px 10px rgba(0, 0, 0, .2); }
+.piece figcaption { background: #fff; display: inline-block; border-radius: 10px; padding: 5px 9px; box-shadow: 0 2px 5px rgba(0, 0, 0, .16); }
+.foot-band { background: var(--wall); border-top: 10px solid var(--oak); }
+/* a short phone: three shelves, so the first carpet and its button stay on the first screen */
+@media (max-height: 700px) and (max-width: 899px) { .shelves { grid-template-rows: repeat(3, 20px); } .shelves i:nth-child(5n+4), .shelves i:nth-child(5n) { display: none; } }   /* nine strips: three cubbies of three */
+
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .lay-box { rotate: 2deg; margin-left: 0; transform-origin: 50% 50%; }
+  /* the wall runs the full width: five cubbies of three */
+  .shelves { grid-template-rows: repeat(3, 26px);
+    background: linear-gradient(90deg, transparent calc(20% - 5px), var(--oak) calc(20% - 5px) calc(20% + 5px), transparent calc(20% + 5px) calc(40% - 5px), var(--oak) calc(40% - 5px) calc(40% + 5px), transparent calc(40% + 5px) calc(60% - 5px), var(--oak) calc(60% - 5px) calc(60% + 5px), transparent calc(60% + 5px) calc(80% - 5px), var(--oak) calc(80% - 5px) calc(80% + 5px), transparent calc(80% + 5px)), var(--oak-deep); }
+}
