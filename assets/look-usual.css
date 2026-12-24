@@ -1,0 +1,38 @@
+/* Look 3, The usual: the clean page a visitor expects from a good online carpet shop. */
+:root {
+  --font-display: "Readex Pro", sans-serif; --font-text: "Readex Pro", sans-serif;
+  --ground: #fff; --ink: #15171a; --panel: #f3f3f1; --rule: #e4e4e0; --soft: #5d6066;
+  --plate-bg: #fff; --plate-ink: #15171a; --btn-bg: #15171a; --btn-ink: #fff; --btn-radius: 24px;
+  --accent: #15171a; --focus: #0b5bd3; --select: #15171a; --on-select: #fff;
+}
+.stage { background: #fff; }
+.head { border-bottom: 1px solid var(--rule); background: #fff; }
+.brand-la { order: -1; }
+.brand-ar { font: 400 1.05rem/1.2 var(--font-text); color: var(--soft); }
+.brand-la { font: 600 1.1rem/1.2 var(--font-text); letter-spacing: 0; text-transform: none; }
+.sells { color: var(--soft); }
+.nav a { border-radius: 20px; border: 1px solid var(--rule); }
+.nav a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.lay-box { box-shadow: 0 0 0 16px var(--panel); background: var(--panel); margin: 16px; }
+.unroll .plate { padding: 16px 0 0; }
+.p-title { font-weight: 600; letter-spacing: -.01em; }
+.p-price b { font-family: var(--font-text); font-weight: 700; letter-spacing: -.02em; }
+.p-size, .p-when, .p-facts { color: var(--soft); }
+.plate .ask-btn { justify-content: center; }
+.foot { border: 1px dashed #b9bab5; }
+.foot span { color: var(--soft); }
+.pile .stage { background: color-mix(in srgb, var(--ks, #f3f3f1) 22%, #f6f6f4); }   /* a tint of the carpet's strongest colour */
+html.fx .card .plate { background: #fff; padding: 16px; border-radius: 14px; box-shadow: 0 8px 24px rgba(21, 23, 26, .1); }
+.card .plate { border: 1px solid var(--rule); border-radius: 14px; }
+.rug .face { box-shadow: 0 10px 24px rgba(21, 23, 26, .16); }
+.step { border: 1px solid var(--rule); border-radius: 22px; background: #fff; }
+.band { border-top: 1px solid var(--rule); }
+.band-head p, .foot-band, .piece figcaption { color: var(--soft); }
+.piece .img, .loop, .goods img, .find-photo, .more img { background: var(--panel); border-radius: 4px; }
+.foot-band { border-top: 1px solid var(--rule); }
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .unroll .plate { padding: 0; }
+  .unroll .stage { gap: 48px; }   /* the text stands clear of the grey panel */
+  .lay-box, html.fx .lay-box { --L: min(calc(100vw - 2 * var(--pad) - 392px), calc(62svh / var(--ar))); }
+}

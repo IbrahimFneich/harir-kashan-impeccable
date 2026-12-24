@@ -1,0 +1,57 @@
+/* Look 1, Tiled floor: the patterned cement tiles of a Beirut home. One unit: the tile.
+   The runner that opens the page is five tiles wide, and the grid starts at its left edge. */
+:root {
+  --font-display: "Reem Kufi", sans-serif; --font-text: "Readex Pro", sans-serif;
+  --ground: #1d4a40; --ink: #efe6d2; --bone: #e9dfc6; --green: #173f36; --brass: #c69a3d;
+  --plate-bg: var(--bone); --plate-ink: var(--green); --btn-bg: var(--green); --btn-ink: #efe6d2;
+  --accent: var(--brass); --focus: #f4cf74; --select: var(--brass); --on-select: #12241f;
+  --run-w: min(calc((100svh - 46px) * var(--hero-ar, .3333)), calc(100vw - 2 * var(--pad) - 138px));   /* the runner's width, as site.css lays it */
+  --tile: calc(var(--run-w) / 5); --oy: 0px; --t1: #1d4a40; --t2: #24574b; --t3: #143a32;
+}
+body, .stage { background-color: var(--t1); background-image: linear-gradient(var(--t3) 1px, transparent 1px), linear-gradient(90deg, var(--t3) 1px, transparent 1px); background-size: var(--tile) var(--tile); background-position: var(--pad) var(--oy); }
+body, .stage { isolation: isolate; }
+body { position: relative; }
+body::before, .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--t2);
+  -webkit-mask: url("tile.svg") var(--pad) var(--oy) / var(--tile) var(--tile); mask: url("tile.svg") var(--pad) var(--oy) / var(--tile) var(--tile); }
+.unroll .stage { --oy: 18px; }
+.pile { --t1: color-mix(in srgb, var(--k1, #1d4a40) 44%, #0e201c); --t2: color-mix(in srgb, var(--k2, #255a4d) 34%, var(--t1)); --t3: color-mix(in srgb, var(--t1) 70%, #000); }
+
+/* the threshold: the shop's name inlaid across the door */
+.head { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 8px; padding-block: 14px 12px;
+  background-color: var(--bone); color: var(--green); border-block: 3px solid var(--brass);
+  background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--tile) - 1px), rgba(23, 63, 54, .15) calc(var(--tile) - 1px) var(--tile)); background-position: var(--pad) 0; }
+.brand { justify-items: center; }
+.brand-ar { font-size: clamp(2.5rem, 11.8vw, 3.3rem); line-height: 1.1; }
+.sells, .nav { grid-column: 1; grid-row: auto; }
+.nav a { border: 1.5px solid rgba(23, 63, 54, .55); border-radius: 3px; }
+.nav a:hover { background: var(--green); color: var(--bone); }
+.band::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 13px; background: var(--bone); border-block: 3px solid var(--brass); }
+
+/* Reem Kufi sets its words close: open them, and keep figures that are read in the text face */
+.brand-la, .p-title, .p-price b, .pile-h, .band-head h2, .find-text h2 { word-spacing: .18em; }
+.tel { font-family: var(--font-text); }
+
+.plate { border: 2px solid var(--brass); border-radius: 4px; box-shadow: 0 6px 14px rgba(0, 0, 0, .28); }
+.p-facts { border-top: 1px solid rgba(23, 63, 54, .28); padding-top: 8px; }
+.band .ask-btn { background: var(--bone); color: var(--green); }   /* on the green floor the button is the bone one */
+.sheet, .rug .face { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); }
+.foot { border: 1.5px dashed rgba(198, 154, 61, .85); }
+.foot span { color: #e6c77e; }
+.step, .count { border: 2px solid var(--brass); }
+.count { background: var(--bone); color: var(--green); border-radius: 3px; padding: 12px 8px; }
+.pile-h { color: #f4ecd9; }
+html.fx .pile-h { border: 2px solid var(--brass); border-radius: 4px; }
+.band-head h2, .find-text h2 { color: #f4ecd9; }
+.light input { accent-color: var(--brass); }
+.piece .img, .loop, .goods img, .find-photo, .more img { box-shadow: 0 0 0 2px rgba(198, 154, 61, .7), 0 8px 16px rgba(0, 0, 0, .3); }
+.foot-band { background: var(--bone); color: var(--green); border-top: 3px solid var(--brass); }
+.looks a[aria-current] { background: var(--green); color: var(--bone); border-color: var(--green); }
+
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  :root { --run-w: calc(min(calc(100vw - 2 * var(--pad) - 340px), calc(62svh / var(--hero-ar, .3333))) * var(--hero-ar, .3333)); }
+  .unroll .stage { --oy: calc(18px + (100svh - 46px - var(--run-w)) / 2); }
+  .head { grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .brand { grid-column: 2; grid-row: 1; grid-auto-flow: row; gap: 3px; }
+  .sells { grid-column: 1; grid-row: 1; justify-self: start; align-self: center; padding: 0; }
+  .nav { grid-column: 3; grid-row: 1; justify-self: end; }
+}

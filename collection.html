@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-look="usual">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Harir Kashan: every carpet</title>
+<link rel="icon" href="photos/web/profile-picture-96.webp">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/look-usual.css">
+<style>
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 14px; padding: 8px var(--pad) 48px; }
+.list li { display: grid; gap: 4px; align-content: start; content-visibility: auto; contain-intrinsic-size: 150px 330px; font-size: .8rem; }
+.list .pic { background: var(--panel); aspect-ratio: 2 / 3; display: grid; place-items: center; overflow: hidden; }
+.list img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.list b { font: 600 .95rem/1.2 var(--font-text); }
+.list .none { color: var(--soft); padding: 12px; text-align: center; }
+.note { padding: 20px var(--pad) 12px; max-width: 62ch; color: var(--soft); }
+.note h1 { font: 600 1.6rem/1.15 var(--font-text); color: var(--ink); margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<header class="head">
+  <a class="brand" href="index.html"><span class="brand-ar" lang="ar" dir="rtl">حرير كاشان</span><span class="brand-la">Harir Kashan</span></a>
+  <p class="sells">Persian carpets in silk and wool</p>
+  <nav class="nav" aria-label="Site"><a href="index.html">Home</a></nav>
+</header>
+<main>
+  <div class="note"><h1>Every carpet</h1><p>A plain list for now: every carpet from the shop's page, newest first, with the price the shop posted or "Ask the price". The designed collection page is the next step.</p></div>
+  <ol class="list" id="list"><li class="none">The list is loading.</li></ol>
+  <noscript><p class="note">This list needs JavaScript. The home page shows its carpets without it.</p></noscript>
+</main>
+<footer class="foot-band">
+  <p>Prices are the shop's own, shown with the month it posted them. Photos are from the shop's Instagram page.</p>
+  <p>Privacy: this site keeps nothing on your device and has no tracking. The host, GitHub Pages, logs visitors' IP addresses for security.</p>
+  <p>Typefaces: <a href="assets/fonts/OFL-ReemKufi.txt">Reem Kufi</a> and <a href="assets/fonts/OFL-ReadexPro.txt">Readex Pro</a>, under the SIL Open Font License 1.1.</p>
+</footer>
+<script>
+(async () => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const list = document.getElementById('list');
+  try {
+    const carpets = await (await fetch('content/carpets.json')).json();
+    carpets.sort((a, b) => (a.post_date < b.post_date ? 1 : -1));
+    list.innerHTML = carpets.map(c => {
+      const title = c.name || ({ runner: 'Runner', round: 'Round carpet' }[c.shape] || 'Carpet');
+      const size = c.size_cm ? `${Number(c.size_cm[0])} × ${Number(c.size_cm[1])} cm` : '';
+      const when = c.price ? new Date(c.price.seen_on + 'T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '';
+      const price = c.price ? `$${Number(c.price.amount)}, ${esc(when)}` : 'Ask the price';
+      const has = c.flat || c.photos[0] || (c.videos[0] && c.videos[0].poster);   // tools/site/make_pages.py makes one small picture for each such carpet
+      const pic = has ? `<img src="photos/web/t/${esc(c.id)}.webp" alt="" loading="lazy" decoding="async">` : '<span class="none">No photo</span>';
+      return `<li><div class="pic">${pic}</div><b${c.name ? ' lang="ar" dir="rtl"' : ''}>${esc(title)}</b><span>${esc(size)}</span><span>${price}</span><span>${esc(c.id)} · ${esc(c.post_date.slice(0, 4))}${c.sold ? ' · Sold' : ''}</span></li>`;
+    }).join('');
+  } catch (e) { list.innerHTML = '<li class="none">The list could not be read. Open this page through the local server, not as a file.</li>'; }
+})();
+</script>
+</body>
+</html>
